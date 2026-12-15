@@ -14,7 +14,7 @@ class categorie {
 		$this->app = $app;
 	}
 
-    public function getCategories():array
+    public function liste_categories():array
     {
         $statement = Flight::db()->prepare("select * from categorie");
         $statement->execute();

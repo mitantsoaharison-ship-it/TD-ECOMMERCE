@@ -1,5 +1,7 @@
 <?php
 
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 use app\controllers\categorie;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -12,7 +14,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 require_once __DIR__ . '/../app/models/categorie.php';
 
 function page(string $vue, array $donnees, string $titre) {
-    $cats = new categorie(Flight::app());
+    $cats = new liste_categories(Flight::app());
     $categories = $cats->getCategories();
     Flight::render('partials/header', ['categories' => $categories], 'header'); 
     Flight::render('partials/footer', [], 'footer'); 
@@ -24,8 +26,8 @@ Flight::route('GET /', function () {
     page('home', [], 'Acceuil');
 });
 
-Flight::route('GET /produit', function () {
-    page('produits', [], 'Produits');
+Flight::route('GET /categorie/@id', function () {
+    page('produits', ['id' => $id], 'Produits');
 });
 
 

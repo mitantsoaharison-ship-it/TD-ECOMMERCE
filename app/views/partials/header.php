@@ -14,7 +14,7 @@
                             <?php if(!empty($categories)) {
                                 foreach($categories as $c) {
                                 ?>
-                                  <li class="scroll-to-section"><a href="index.html" class="active"><?= $c["nom"] ?></a></li>
+                                  <li class="scroll-to-section"><a href="categorie/<?= $c["id"] ?>" class="active"><?= $c["nom"] ?></a></li>
                                 <?php }
                                 }
                                 ?>
