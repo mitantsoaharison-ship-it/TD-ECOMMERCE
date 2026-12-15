@@ -14,8 +14,8 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 require_once __DIR__ . '/../app/models/categorie.php';
 
 function page(string $vue, array $donnees, string $titre) {
-    $cats = new liste_categories(Flight::app());
-    $categories = $cats->getCategories();
+    $cats = new categorie(Flight::app());
+    $categories = $cats->liste_categories();
     Flight::render('partials/header', ['categories' => $categories], 'header'); 
     Flight::render('partials/footer', [], 'footer'); 
     Flight::render($vue, $donnees, 'contenu');
