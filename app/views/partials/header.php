@@ -11,9 +11,13 @@
                         <!-- ***** Menu Start ***** -->
                         <ul class="nav">
                             <li class="scroll-to-section"><a href="index.html" class="active">Home</a></li>
-                            <li class="scroll-to-section"><a href="index.html">Men's</a></li>
-                            <li class="scroll-to-section"><a href="index.html">Women's</a></li>
-                            <li class="scroll-to-section"><a href="index.html">Kid's</a></li>
+                            <?php if(!empty($categories)) {
+                                foreach($categories as $c) {
+                                ?>
+                                  <li class="scroll-to-section"><a href="index.html" class="active"><?= $c["nom"] ?></a></li>
+                                <?php }
+                                }
+                                ?>
                             <li class="submenu">
                                 <a href="javascript:;">Pages</a>
                                 <ul>

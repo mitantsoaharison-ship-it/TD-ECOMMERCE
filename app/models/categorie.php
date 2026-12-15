@@ -7,16 +7,16 @@ use PDO;
 use flight\Engine;
 use app\models\ProduitModel;
 
-class Controller {
+class categorie {
 
 	protected Engine $app;
 	public function __construct($app) {
 		$this->app = $app;
 	}
 
-    public function getDepot():array
+    public function getCategories():array
     {
-        $statement = Flight::db()->prepare("select * from depots");
+        $statement = Flight::db()->prepare("select * from categorie");
         $statement->execute();
 
         return $statement->fetchAll(PDO::FETCH_ASSOC);

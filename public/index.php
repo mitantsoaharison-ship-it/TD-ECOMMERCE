@@ -1,4 +1,7 @@
 <?php
+
+use app\controllers\categorie;
+
 require __DIR__ . '/../vendor/autoload.php';
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
@@ -6,8 +9,12 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
+require_once __DIR__ . '/../app/models/categorie.php';
+
 function page(string $vue, array $donnees, string $titre) {
-    Flight::render('partials/header', [], 'header'); 
+    $cats = new categorie(Flight::app());
+    $categories = $cats->getCategories();
+    Flight::render('partials/header', ['categories' => $categories], 'header'); 
     Flight::render('partials/footer', [], 'footer'); 
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
