@@ -17,5 +17,9 @@ Flight::route('GET /', function () {
     page('home', [], 'Acceuil');
 });
 
+Flight::route('GET /produit', function () {
+    page('produits', [], 'Produits');
+});
+
 
 Flight::start();
