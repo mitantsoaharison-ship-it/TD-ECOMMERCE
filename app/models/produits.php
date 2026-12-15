@@ -7,7 +7,7 @@ use PDO;
 use flight\Engine;
 use app\models\ProduitModel;
 
-class categorie {
+class produits {
 
 	protected Engine $app;
 	public function __construct($app) {

@@ -162,14 +162,14 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 |---|---|---|
-| 0 | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
+| 0 | oui | |
+| 1 | oui | |
+| 2 | oui | |
+| 3 | oui | |
+| 4 | partiel | |
+| 5 | partiel | |
+| 6 | non | |
+| 7 | non | |
 
 ---
 
